@@ -1,6 +1,6 @@
 package {
     name = "font_kerning"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1290 K 字偶间距 (用户界面 / 字体与排版)"

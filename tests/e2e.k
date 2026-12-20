@@ -11,5 +11,8 @@ fn main() {
 
     let none = font_kerning::pair_offset(65, 66, 50);
     assert(none.ok && none.em_delta == 0 && none.px_delta == 0);
+    assert(font_kerning::kerning_diagnostic(0) == "ok");
+    assert(font_kerning::kerning_diagnostic(1) == "invalid_glyph_or_ppem");
+    assert(font_kerning::kerning_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
