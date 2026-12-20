@@ -1,7 +1,7 @@
 namespace font_kerning;
 
 import std;
-import .internal.core;
+import .internal.font_kerning_core;
 
 struct KernResult {
     ok:       bool = false,
@@ -28,6 +28,6 @@ fn pair_offset(left: i64, right: i64, ppem: i64) -> KernResult {
         return KernResult { ok: false, rc: 1, .. };
     }
     let em = lookup_em(left, right);
-    let px = core::scale_kern(em, ppem);
+    let px = font_kerning_core::scale_kern(em, ppem);
     return KernResult { ok: true, rc: 0, em_delta: em, px_delta: px };
 }
