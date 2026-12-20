@@ -1,0 +1,8 @@
+{
+  "scope": "OpenType 字偶间距（Kerning）查表与缩紧引擎，按左右字形对查找负/正字距微调并换算为像素步进。",
+  "domain": "常见字偶对（AV/To/Wa/普通对）与字号共 36 组字偶间距验证。",
+  "mutant": [
+    "    if left == 65 && right == 86 { return -80; }",
+    "    if left == 65 && right == 86 { return 0; }"
+  ]
+}
