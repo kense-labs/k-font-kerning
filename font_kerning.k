@@ -10,20 +10,20 @@ struct KernResult {
     px_delta: i64  = 0,
 }
 
-fn kerning_diagnostic(rc: i64) -> const u8[:] {
+inline fn kerning_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_glyph_or_ppem"; }
     return "unknown_error";
 }
 
-fn lookup_em(left: i64, right: i64) -> i64 {
+inline fn lookup_em(left: i64, right: i64) -> i64 {
     if left == 65 && right == 86 { return -80; } // A-V
     if left == 84 && right == 111 { return -60; } // T-o
     if left == 87 && right == 97 { return -40; } // W-a
     return 0;
 }
 
-fn pair_offset(left: i64, right: i64, ppem: i64) -> KernResult {
+inline fn pair_offset(left: i64, right: i64, ppem: i64) -> KernResult {
     if left <= 0 || right <= 0 || ppem <= 0 {
         return KernResult { ok: false, rc: 1, .. };
     }
